@@ -6,3 +6,4 @@ It's inspired by tools like gobuster but **does not use a custom subdomain.txt f
 
 ## Important
 Each time you re-use the program, the save file "discovered_subdomains.txt" gets **wiped clean** and **appends the newest use value of the discovered subdomains.**
+**NO AI IS USED FOR THIS PROGRAM. THIS IS MADE FOR PRACTICE AND FULLY CODED BY HAND.**
