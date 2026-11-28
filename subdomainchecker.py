@@ -1,10 +1,26 @@
 import requests
 import threading
 from concurrent.futures import ThreadPoolExecutor
+import socket
+import time
+import os
 
-domain = input("Please enter a domain in the format XYZ.com, etc. : ")
 
-with open('subdomain.txt') as file:
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+BeforeDomain = input("Please enter a domain in the format website.com : ")
+domain = ''
+try:
+    socket.gethostbyname(BeforeDomain)
+    print('This is a valid domain, checking...')
+    time.sleep(5)
+    domain = BeforeDomain
+except socket.gaierror:
+    print("This is not a valid domain! Please try again.")
+    raise SystemExit(1)
+
+
+with open(os.path.join(BASE_DIR, 'subdomain.txt')) as file:
     subdomains = file.read().splitlines()
 
 discovered_subdomains = []
@@ -27,6 +43,16 @@ def check_subdomains(subdomain):
 with ThreadPoolExecutor(max_workers=30) as pool:
     pool.map(check_subdomains, subdomains)
 
-with open("discoverd_subdomains.txt", 'w') as f:
+print('''
+
+----------------------------------------------------
+''')
+print("Saving on a file called discovered_subdomains.txt...")
+print('''
+----------------------------------------------------
+
+''')
+time.sleep(5)
+with open(os.path.join(BASE_DIR, "discovered_subdomains.txt"), 'w') as f:
     for subdomain in discovered_subdomains:
         print(subdomain, file=f)
