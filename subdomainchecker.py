@@ -7,8 +7,19 @@ import os
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+try:
+    BeforeDomain = input("Please enter a domain in the format website.com : ")
+except KeyboardInterrupt:
+    print('''
 
-BeforeDomain = input("Please enter a domain in the format website.com : ")
+----------------------------------------------------
+[!] User requested an interrupt. Exiting...
+----------------------------------------------------
+
+''')
+    time.sleep(2)
+    raise SystemExit(1)
+
 domain = ''
 try:
     socket.gethostbyname(BeforeDomain)
@@ -46,9 +57,8 @@ with ThreadPoolExecutor(max_workers=30) as pool:
 print('''
 
 ----------------------------------------------------
-''')
-print("Saving on a file called discovered_subdomains.txt...")
-print('''
+
+Saving on a file called discovered_subdomains.txt...
 ----------------------------------------------------
 
 ''')
